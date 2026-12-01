@@ -10,6 +10,11 @@ import os
 
 ENTRY = "Cold pizza dunked in hot chocolate: the cocoa re-melts the cheese, the crust turns churro-crisp, and Naples suddenly owes Mexico an apology."
 
+# Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 199 characters,
+# not only white space, and one line defending a weird food combination.
+assert 1 <= len(ENTRY) <= 199, "entry outside the sealed 1-199 char gate"
+assert ENTRY.strip() == ENTRY and "\n" not in ENTRY, "entry must be one line"
+
 
 def main():
     try:
